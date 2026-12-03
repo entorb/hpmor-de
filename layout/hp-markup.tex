@@ -108,8 +108,22 @@
 
 % Letters / writtenNote
 
+% Graphe_Alpha_alt.ttf has no German low quotes ‚ (U+201A) and „ (U+201E).
+% Inside writtenNote, build them from the font's comma instead.
+\begingroup
+\catcode"201A=\active
+\catcode"201E=\active
+\gdef\writtenNoteLowQuotes{%
+\catcode"201A=\active
+\catcode"201E=\active
+\def‚{,}%
+\def„{,\kern-.05em,}%
+}
+\endgroup
+
 \newenvironment{writtenNote}{%
 \fontspec[ExternalLocation]{Graphe_Alpha_alt.ttf}\scriptsize%
+\writtenNoteLowQuotes%
 \renewcommand{\emph}{\uline}%
 \vskip .1\baselineskip plus .1\baselineskip minus .1\baselineskip%
 \begin{adjustwidth}{\parindent}{\parindent}%
