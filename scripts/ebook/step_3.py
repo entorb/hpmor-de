@@ -57,6 +57,9 @@ if __name__ == "__main__":
     # some cleanup
     cont = cont.replace("\\hplettrineextrapara\n", "")
 
+    # babel shorthand "= (hyphen allowing hyphenation) -> plain hyphen
+    cont = cont.replace('"=', "-")
+
     # remove \linebreak commands (unwanted <br> in pandoc HTML)
     # handles \linebreak, \linebreak[N], \protect\linebreak, \protect\linebreak[N]
     cont = re.sub(
