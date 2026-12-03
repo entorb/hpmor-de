@@ -91,7 +91,11 @@
 
 % Miscellaneous global typesetting parameters
 \frenchspacing
-\setlength{\emergencystretch}{.06\textwidth}
+% third pass, runs only for paragraphs that would otherwise be overfull
+\setlength{\emergencystretch}{.15\textwidth}
+% log no underfull boxes (overfull still reported via \hfuzz); set 9999 to review worst ones
+\hbadness=10000
+\vbadness=10000
 
 % Try to avoid excessive hyphens
 \doublehyphendemerits=30000
