@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from check_chapters import (
+    check_quote_balance,
     fix_comma_speech,
     fix_common_typos,
     fix_ellipsis,
@@ -98,6 +99,7 @@ def test_fix_ellipsis(lang: str) -> None:
                 ("\\emph{…ihm", "\\emph{… ihm"),
                 # …“Text -> …“ Text
                 ("foo …“bar", "foo …“ bar"),
+                ("„foo …“. Bar", "„foo …“. Bar"),
             ]
         )
 
@@ -173,6 +175,8 @@ def test_fix_hyphens(lang: str) -> None:
                 ("foo—„— quote", "foo — „— quote"),
                 # quote end
                 ("quote —“foo", "quote —“ foo"),
+                ("„foo —“.", "„foo —“."),
+                ("foo – bar –, baz", "foo — bar —, baz"),
                 ("foo —“", "foo —“"),
                 # emph
                 ("\\emph{foo—}", "\\emph{foo —}"),
@@ -234,8 +238,13 @@ def test_fix_comma_speech(lang: str) -> None:
     pairs = [
         ("„Ich“ sagte Draco.", "„Ich“, sagte Draco."),
         ("„Ich.“ sagte Draco.", "„Ich.“, sagte Draco."),
-        ("„Ich!“ sagte Draco.", "„Ich!“ sagte Draco."),
-        ("„Ich?“ sagte Draco.", "„Ich?“ sagte Draco."),
+        ("„Ich!“ sagte Draco.", "„Ich!“, sagte Draco."),
+        ("„Ich?“ sagte Draco.", "„Ich?“, sagte Draco."),
+        ("„Ich?“, sagte Draco.", "„Ich?“, sagte Draco."),
+        ("„Wirklich?“ unterbrach er.", "„Wirklich?“, unterbrach er."),
+        # quote is the object: no comma
+        ("„Reisebüro“ sagte und ging.", "„Reisebüro“ sagte und ging."),
+        ("„Ich“ sagtest du.", "„Ich“ sagtest du."),
     ]
     check_it(fix_comma_speech, pairs)
 
@@ -336,6 +345,8 @@ def test_fix_quotations(lang: str) -> None:
             ("„foo“bar", "„foo“ bar"),
             # EN closing
             ("„foo”", "„foo“"),
+            # "= is a hyphen shorthand, not a quote
+            ('a"=b"=c', 'a"=b"=c'),
         ]
     check_it(fix_quotations, pairs)
 
@@ -356,6 +367,10 @@ def test_fix_spell(lang: str) -> None:
         # spell cleanup: no ! inside or after
         ("\\spell{Lumos!}", "\\spell{Lumos}"),
         ("\\spell{Lumos}!", "\\spell{Lumos}"),
+        ("„{}\\spell{Lumos}“", "\\spell{Lumos}"),
+        # spell inside a longer quote keeps the quotes
+        ("„Egal. \\spell{Lumos}“", "„Egal. \\spell{Lumos}“"),
+        ("„\\spell{Lumos}. Weg.“", "„\\spell{Lumos}. Weg.“"),
     ]
     check_it(fix_spell, pairs)
 
@@ -473,6 +488,32 @@ def test_process_file_multiline_issues(lang: str, tmp_path: Path) -> None:
     test_file.write_text("Hallo\n\n\nWelt.\n", encoding="utf-8")
     result = process_file(test_file)
     assert result is True
+
+
+def test_check_quote_balance() -> None:
+    lines = [
+        "% EN „ignored",
+        "„Ja“, sagte er.",
+        "",
+        "„Nein, sagte er.",
+        "",
+        "‚Titel‘“ hier",
+        "",
+        "Vers „eins\\\\",
+        "zwei“",
+    ]
+    assert [m.split(":")[0] for m in check_quote_balance(lines)] == ["4", "6"]
+
+
+@pytest.mark.parametrize("lang", ["DE"])
+def test_process_file_unbalanced_quotes(lang: str, tmp_path: Path) -> None:
+    settings["lang"] = lang
+    settings["inline_fixing"] = True
+    settings["print_diff"] = False
+    test_file = tmp_path / "test-chapter.tex"
+    test_file.write_text("„Hallo Welt.\n", encoding="utf-8")
+    # not autofixable: reported even with inline_fixing
+    assert process_file(test_file) is True
 
 
 def check_it(fct: Callable, pairs: list[tuple[str, str]]) -> None:

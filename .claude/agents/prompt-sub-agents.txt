@@ -1,0 +1,179 @@
+Run hpmor-reviewer agents in parallel with `improve` on ONE batch below, all its agents at once: Batch N
+(Consecutive chapters under 40 KB are bundled up to about 60 KB total, chapters over 100 KB are split into parts of about 75 KB at an empty line between paragraphs.)
+
+Batch 1 (000-021):
+- 000 001 improve
+- 002 improve
+- 003 improve
+- 004 improve
+- 005 improve
+- 006 1-463 improve
+- 006 464-899 improve
+- 006 900- improve
+- 007 1-659 improve
+- 007 660- improve
+- 008 improve
+- 009 improve
+- 010 improve
+- 011 improve
+- 012 improve
+- 013 improve
+- 014 improve
+- 015 improve
+- 016 improve
+- 017 1-633 improve
+- 017 634-1081 improve
+- 017 1082- improve
+- 018 1-636 improve
+- 018 637- improve
+- 019 1-483 improve
+- 019 484- improve
+- 020 improve
+- 021 improve
+
+Batch 2 (022-037):
+- 022 1-509 improve
+- 022 510- improve
+- 023 improve
+- 024 improve
+- 025 improve
+- 026 improve
+- 027 1-553 improve
+- 027 554- improve
+- 028 1-420 improve
+- 028 421- improve
+- 029 improve
+- 030 1-361 improve
+- 030 362- improve
+- 031 032 improve
+- 033 1-502 improve
+- 033 503- improve
+- 034 improve
+- 035 improve
+- 036 improve
+- 037 improve
+
+Batch 3 (038–063):
+- 038 improve
+- 039 1-428 improve
+- 039 429- improve
+- 040 041 improve
+- 042 improve
+- 043 improve
+- 044 improve
+- 045 improve
+- 046 improve
+- 047 1-388 improve
+- 047 389-666 improve
+- 047 667- improve
+- 048 improve
+- 049 improve
+- 050 improve
+- 051 improve
+- 052 improve
+- 053 improve
+- 054 improve
+- 055 improve
+- 056 improve
+- 057 improve
+- 058 improve
+- 059 improve
+- 060 improve
+- 061 improve
+- 062 improve
+- 063 1-683 improve
+- 063 684-1188 improve
+- 063 1189- improve
+
+Batch 4 (064–085):
+- 064 1-286 improve
+- 064 287- improve
+- 065 improve
+- 066 improve
+- 067 improve
+- 068 improve
+- 069 improve
+- 070 improve
+- 071 improve
+- 072 1-446 improve
+- 072 447- improve
+- 073 improve
+- 074 1-563 improve
+- 074 564- improve
+- 075 improve
+- 076 improve
+- 077 1-368 improve
+- 077 369- improve
+- 078 1-425 improve
+- 078 426-851 improve
+- 078 852- improve
+- 079 1-351 improve
+- 079 352- improve
+- 080 improve
+- 081 improve
+- 082 improve
+- 083 improve
+- 084 1-495 improve
+- 084 496- improve
+- 085 improve
+
+Batch 5 (086–099):
+- 086 1-440 improve
+- 086 441-965 improve
+- 086 966-1423 improve
+- 086 1424- improve
+- 087 improve
+- 088 improve
+- 089 improve
+- 090 improve
+- 091 improve
+- 092 improve
+- 093 improve
+- 094 improve
+- 095 improve
+- 096 improve
+- 097 improve
+- 098 099 improve
+
+Batch 6 (100–122):
+- 100 improve
+- 101 improve
+- 102 improve
+- 103 improve
+- 104 1-505 improve
+- 104 506- improve
+- 105 improve
+- 106 improve
+- 107 improve
+- 108 1-317 improve
+- 108 318-631 improve
+- 108 632- improve
+- 109 improve
+- 110 improve
+- 111 1-371 improve
+- 111 372- improve
+- 112 113 improve
+- 114 improve
+- 115 improve
+- 116 117 improve
+- 118 improve
+- 119 1-448 improve
+- 119 449- improve
+- 120 121 improve
+- 122 1-234 improve
+- 122 235-573 improve
+- 122 574- improve
+
+After all agents finish:
+1. Check that no English line was changed: `git diff -U0 chapters/ | grep -E '^[-+]\s*%'` must print nothing.
+2. Skim the diff with the cheap word-diff command from AGENTS.md and revert wrong fixes. Pay special attention to:
+   - Address (du/Sie): Quirrell, Lucius and Dumbledore duzen Harry; teachers incl. Snape siezen students; in \parsel{} everyone duzt; children duzen each other except in army rank role-play and in ironic Mr~/Miss~ mock-formality.
+   - Comma after a closing quote before the speech verb (Duden), but never in „X“ sagte und …
+   - \spell{} gets no quotes.
+   - Labels and titles in narration use ‚…‘.
+3. Run `python3 scripts/check_chapters.py` and check that it exits 0.
+4. Collect all `## Suggestions` from /tmp/hpmor-review-NNN*.txt. Check each one against its % line and apply the good ones. Expect roughly 1 in 10 to misread the English.
+5. Do not commit. Report:
+   - per chapter: number of fixes applied, reverted and suggestions applied;
+   - any open decision you are unsure about (address, glossary, meaning), with line numbers;
+   - proposed improvements to `.claude/agents/hpmor-reviewer.md`, `scripts/ai_prompts.md`, `scripts/ai_prompts_improve.md`, `chapters/0woerterbuch.csv` and `scripts/check_chapters.py`, based on recurring wrong fixes or missed errors. Each one needs a concrete example (chapter:line, old → new) and has to be general, not a single-case rule.

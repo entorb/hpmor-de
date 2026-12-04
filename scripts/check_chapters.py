@@ -106,6 +106,10 @@ def process_file(file_in: Path) -> bool:
             cont_lines_new.append(line)
             if issues_found is False and line_orig != line:
                 issues_found = True
+    unbalanced = check_quote_balance(cont_lines_new) if settings["lang"] == "DE" else []
+    for msg in unbalanced:
+        print(f"{file_in.name}:{msg}")
+
     if issues_found:
         # write proposal to *-autofix.tex
         print(" issues found!")
@@ -128,7 +132,31 @@ def process_file(file_in: Path) -> bool:
             delta = "".join(x for x in diff if x.startswith(("+ ", "- ")))
             print(file_in.name + "\n" + delta)
 
-    return issues_found
+    # cannot be autofixed, so it fails even with inline_fixing
+    return issues_found or bool(unbalanced)
+
+
+def check_quote_balance(lines: list[str]) -> list[str]:
+    """Return paragraphs (start line: text) with unbalanced „“ or ‚‘, report only."""
+    issues: list[str] = []
+    para: list[str] = []
+    start = 0
+    for i, line in enumerate([*lines, ""], 1):
+        if re.match(r"^\s*%", line):
+            continue
+        if line.strip():
+            if not para:
+                start = i
+            para.append(line)
+            continue
+        text = " ".join(para)
+        para = []
+        # shortcut: skips poems/letters with \\ line breaks, may span paragraphs
+        if "\\\\" in text:
+            continue
+        if text.count("„") != text.count("“") or text.count("‚") != text.count("‘"):
+            issues.append(f"{start}: unbalanced quotes: {text[:80]}")
+    return issues
 
 
 def fix_line(s: str) -> str:
@@ -205,7 +233,7 @@ def fix_ellipsis(s: str) -> str:
         s = re.sub(r"…(?=[^ \.\?\)\}!:,;“‘\n])", "… ", s)
 
         # after: …“Text -> …“ Text
-        s = re.sub(r"…“(?=[^\s])", r"…“ ", s)
+        s = re.sub(r"…“(?=[^\s.,;:!?])", r"…“ ", s)
 
     return s
 
@@ -237,15 +265,13 @@ def fix_linebreaks_speech(s: str) -> str:
 
 
 def fix_comma_speech(s: str) -> str:
-    """Close quote followed by speech verb requires comma."""
+    """Close quote followed by speech verb requires comma (Duden, also after ! and ?)."""
     # „Ich“ sagte Draco. -> „Ich“, sagte Draco.
-    # but NOT: „Ich!“ or „Ich?“
+    # „Ich?“ sagte Draco. -> „Ich?“, sagte Draco.
     if settings["lang"] == "DE":
-        de_verbs = r"(sagte|fragte|rief|flüsterte|schrie|murmelte|antwortete|erwiderte|meinte|dachte|zischte|seufzte|stöhnte|brüllte|knurrte|hauchte|jammerte|schluchzte|kreischte|wimmerte)"  # noqa: E501
-        # add ","
-        s = re.sub(r"(?<![!?])“(?!,)\s+" + de_verbs, r"“, \1", s)
-        # remove ","
-        s = re.sub(r"(?<=[!?])“,\s+" + de_verbs, r"“ \1", s)
+        de_verbs = r"(sagte|fragte|rief|flüsterte|schrie|murmelte|antwortete|erwiderte|meinte|dachte|zischte|seufzte|stöhnte|brüllte|knurrte|hauchte|jammerte|schluchzte|kreischte|wimmerte|keuchte|unterbrach|stammelte|sprach|setzte|fuhr|wiederholte|korrigierte|protestierte|bemerkte|fügte|verkündete|erklärte)"  # noqa: E501
+        # not „X“ sagte und …: quote is the object, subject came before
+        s = re.sub(r"“(?!,)\s+" + de_verbs + r"\b(?! und\b)", r"“, \1", s)
     return s
 
 
@@ -319,7 +345,8 @@ def fix_quotations(s: str) -> str:  # noqa: C901, PLR0912, PLR0915
     if settings["lang"] == "EN":
         s = re.sub(r'"([^"]+)"', r"“\1”", s)
     if settings["lang"] == "DE":
-        s = re.sub(r'"([^"]+)"', r"„\1“", s)
+        # not "= (hyphen shorthand: unmöglich"=vorherzusehende)
+        s = re.sub(r'"(?!=)([^"]+)"(?!=)', r"„\1“", s)
 
     # '...' -> ‘...’
     # cspell:disable-next-line
@@ -479,6 +506,7 @@ def fix_hyphens(s: str) -> str:
     # mid dash as well (but not between numbers: 2 – 4 -> 2–4)
     s = re.sub(r"(?<!\d) – (?!\d)", "—", s)
     s = re.sub(r"(\d) – (?=\d)", r"\1–", s)
+    s = re.sub(r"(?<!\d) –(?=[,;\.])", "—", s)
     # NOT for '— ' as in ', no— “I'
     # s = re.sub(r"— ", r"—", s)
     # " - " -> "—"
@@ -524,7 +552,7 @@ def fix_hyphens(s: str) -> str:
         s = re.sub(r"—(?=[^ \.\?\)\}!:,;“‘\n])", "— ", s)
 
         # after: —“Text -> —“ Text
-        s = re.sub(r"—“(?=[^\s])", r"—“ ", s)
+        s = re.sub(r"—“(?=[^\s.,;:!?])", r"—“ ", s)
 
     return s
 
@@ -623,7 +651,7 @@ def fix_spell(s: str) -> str:
     # \spell followed by ! -> remove !
     s = re.sub(r"(\\spell{[^}]+)}!", r"\1}", s)
     # no „...“ around \spell
-    s = re.sub(r"„?(\\spell{[^}]+)}“?", r"\1}", s)
+    s = re.sub(r"„(\{\})?(\\spell{[^}]+})“", r"\2", s)
 
     # # some false positives
     # " Alohomora "

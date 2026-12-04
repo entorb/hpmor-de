@@ -1,4 +1,11 @@
-"""LLM/AI review of the translation."""  # noqa: INP001
+"""
+LLM/AI review of the translation.
+
+Legacy: superseded by the Claude Code agent `hpmor-reviewer` (.claude/agents/),
+which applies targeted fixes via scripts/apply_fixes.py instead of rewriting
+chunks to *.ai.tex; batches for all chapters: .claude/agents/prompt-sub-agents.txt.
+Kept for reviews with other LLM providers (Mistral, Gemini, Azure OpenAI, Ollama).
+"""  # noqa: INP001
 
 import logging
 import re
@@ -53,11 +60,11 @@ GLOSSARY = _format_glossary(
 
 
 def read_latest_prompt_from_file() -> str:
-    """Read last section from 0prompts.md."""
+    """Read last section (##) from ai_prompts.md, it is the instruction for the LLM."""
     s = Path("scripts/ai_prompts.md").read_text(encoding="utf-8")
     # Find the last occurrence of "\n## " and get only the lines after it
     idx = s.rfind("\n## ")
-    assert idx != -1, "Could not find last ## section in 0prompts.md"
+    assert idx != -1, "Could not find last ## section in ai_prompts.md"
     s = s[idx + 1 :]  # skip the newline before ##
     s = "\n".join(s.splitlines()[1:])  # skip the "## ..." header line itself
     s = s.strip()
