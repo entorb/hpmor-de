@@ -160,9 +160,9 @@ def check_manual_terms(lines: list[str]) -> list[str]:
     ]
 
 
-assert check_manual_terms(["% Hausoberhaupt", "die Leiterin des Hauses Gryffindor"]) == [
-    "2: replace „Leiterin des Hauses“ by Hauslehrer(in) (von X), check gender/case"
-]
+assert check_manual_terms(
+    ["% Hausoberhaupt", "die Leiterin des Hauses Gryffindor"]
+) == ["2: replace „Leiterin des Hauses“ by Hauslehrer(in) (von X), check gender/case"]
 
 
 def check_quote_balance(lines: list[str]) -> list[str]:
@@ -245,9 +245,11 @@ MUGGEL_KEEP_HYPHEN = (
 def fix_muggel_compounds(s: str) -> str:
     return re.sub(
         r"\bMuggel-([A-ZÄÖÜ])(\w*)",
-        lambda m: m.group(0)
-        if (m.group(1) + m.group(2)).startswith(MUGGEL_KEEP_HYPHEN)
-        else "Muggel" + m.group(1).lower() + m.group(2),
+        lambda m: (
+            m.group(0)
+            if (m.group(1) + m.group(2)).startswith(MUGGEL_KEEP_HYPHEN)
+            else "Muggel" + m.group(1).lower() + m.group(2)
+        ),
         s,
     )
 
@@ -368,6 +370,11 @@ def fix_comma_speech(s: str) -> str:
     # „Ich“ sagte Draco. -> „Ich“, sagte Draco.
     # „Ich?“ sagte Draco. -> „Ich?“, sagte Draco.
     if settings["lang"] == "DE":
+        # skip for some known false positives
+        lst = ["„SLYTHERIN“ sagte", "„blorp … blorp … blorp“ flüsterte"]
+        for phrase in lst:
+            if phrase in s:
+                return s
         de_verbs = r"(sagte|fragte|rief|flüsterte|schrie|murmelte|antwortete|erwiderte|meinte|dachte|zischte|seufzte|stöhnte|brüllte|knurrte|hauchte|jammerte|schluchzte|kreischte|wimmerte|keuchte|unterbrach|stammelte|sprach|setzte|fuhr|wiederholte|korrigierte|protestierte|bemerkte|fügte|verkündete|erklärte)"  # noqa: E501
         # not „X“ sagte und …: quote is the object, subject came before
         s = re.sub(r"“(?!,)\s+" + de_verbs + r"\b(?! und\b)", r"“, \1", s)
