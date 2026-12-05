@@ -107,8 +107,14 @@ def process_file(file_in: Path) -> bool:
             if issues_found is False and line_orig != line:
                 issues_found = True
     unbalanced = check_quote_balance(cont_lines_new) if settings["lang"] == "DE" else []
+    if settings["lang"] == "DE":
+        unbalanced += check_manual_terms(cont_lines_new)
     for msg in unbalanced:
         print(f"{file_in.name}:{msg}")
+    # report only, does not fail: EN markup is not always reliable
+    if settings["lang"] == "DE":
+        for msg in check_parsel_count(cont_lines_new):
+            print(f"{file_in.name}:{msg}")
 
     if issues_found:
         # write proposal to *-autofix.tex
@@ -136,6 +142,29 @@ def process_file(file_in: Path) -> bool:
     return issues_found or bool(unbalanced)
 
 
+# terms with no safe autofix (gender/case of the replacement differ): fail and fix by hand
+MANUAL_TERMS = re.compile(
+    r"Hausoberhaupt\w*"
+    r"|Leiter(?:in|s)? (?:des Hauses|von (?:Haus )?(?:Gryffindor|Hufflepuff|Ravenclaw|Slytherin))"
+    r"|Leiterin des \w+-Hauses"
+)
+
+
+def check_manual_terms(lines: list[str]) -> list[str]:
+    """Return lines with terms to replace by hand, e.g. Hausoberhaupt → Hauslehrer(in)."""
+    return [
+        f"{i}: replace „{m.group(0)}“ by Hauslehrer(in) (von X), check gender/case"
+        for i, line in enumerate(lines, 1)
+        if not re.match(r"^\s*%", line)
+        for m in MANUAL_TERMS.finditer(line)
+    ]
+
+
+assert check_manual_terms(["% Hausoberhaupt", "die Leiterin des Hauses Gryffindor"]) == [
+    "2: replace „Leiterin des Hauses“ by Hauslehrer(in) (von X), check gender/case"
+]
+
+
 def check_quote_balance(lines: list[str]) -> list[str]:
     """Return paragraphs (start line: text) with unbalanced „“ or ‚‘, report only."""
     issues: list[str] = []
@@ -157,6 +186,76 @@ def check_quote_balance(lines: list[str]) -> list[str]:
         if text.count("„") != text.count("“") or text.count("‚") != text.count("‘"):
             issues.append(f"{start}: unbalanced quotes: {text[:80]}")
     return issues
+
+
+def check_parsel_count(lines: list[str]) -> list[str]:
+    """Return paragraphs whose \\parsel{ count differs between EN % lines and DE."""
+    issues: list[str] = []
+    en: list[str] = []
+    de: list[str] = []
+    start = 0
+    for i, line in enumerate([*lines, ""], 1):
+        is_en = bool(re.match(r"^\s*%", line))
+        # paragraph ends at empty line or at a new EN block after DE lines
+        if not line.strip() or (is_en and de):
+            n_en = " ".join(en).count("\\parsel{")
+            n_de = " ".join(de).count("\\parsel{")
+            if en and de and n_en != n_de:
+                issues.append(f"{start}: \\parsel count EN {n_en} != DE {n_de}")
+            en, de = [], []
+        if is_en:
+            en.append(line)
+        elif line.strip():
+            if not de:
+                start = i
+            de.append(line)
+    return issues
+
+
+def _test_check_parsel_count() -> None:
+    ok = ["% “\\parsel{Hi}” he said", "„\\parsel{Hallo}“, sagte er", ""]
+    bad = ["% “Hi,” he said", "„\\parsel{Hallo}“, sagte er", ""]
+    assert check_parsel_count(ok) == []
+    assert check_parsel_count(bad) == ["2: \\parsel count EN 0 != DE 1"]
+
+
+_test_check_parsel_count()
+
+
+# Muggel compounds are one word (Muggelwelt), hyphen stays before place names,
+# compound second parts and foreign words (prefixes, cover inflected forms)
+MUGGEL_KEEP_HYPHEN = (
+    "Asien",
+    "Britannien",
+    "Dojo",
+    "Druckerpresse",
+    "Fähigkeitssatz",
+    "Forschungslabor",
+    "Lagerhaus",
+    "Leuchtstab",
+    "Physikbuch",
+    "Raketenwerfer",
+    "Sicherheitsexpert",
+    "Tarnmuster",
+    "Tarnuniform",
+    "Waisenhaus",
+)
+
+
+def fix_muggel_compounds(s: str) -> str:
+    return re.sub(
+        r"\bMuggel-([A-ZÄÖÜ])(\w*)",
+        lambda m: m.group(0)
+        if (m.group(1) + m.group(2)).startswith(MUGGEL_KEEP_HYPHEN)
+        else "Muggel" + m.group(1).lower() + m.group(2),
+        s,
+    )
+
+
+assert fix_muggel_compounds("Muggel-Welt, Muggel-Britannien") == (
+    "Muggelwelt, Muggel-Britannien"
+)
+assert fix_muggel_compounds("Muggel- und Zaubererwelt") == "Muggel- und Zaubererwelt"
 
 
 def fix_line(s: str) -> str:
@@ -315,10 +414,31 @@ def fix_common_typos(s: str) -> str:
         s = s.replace("Alptraum", "Albtraum")
         s = s.replace("Alpträume", "Albträume")
         s = re.sub(r"Galeone(n?)", r"Galleone\1", s)
-        s = s.replace(
-            "stellvertretende Schulleiterin", "Stellvertretende Schulleiterin"
+        s = re.sub(
+            r"\bstellvertretende(n?) Schulleiterin",
+            r"Stellvertretende\1 Schulleiterin",
+            s,
         )
+        s = s.replace("Professorin für Verwandlung", "Verwandlungsprofessorin")
+        s = s.replace("Zauberkunst-Professor", "Zauberkunstprofessor")
+        s = s.replace("Zauberkunstlehrer", "Zauberkunstprofessor")  # Flitwick
         s = re.sub("Mungo(|’|')s", "Mungo", s)  #  Mungo’s -> Mungo
+        s = fix_muggel_compounds(s)
+        s = s.replace("Zaubertrankmeisters", "Meisters der Zaubertränke")
+        s = s.replace("Zaubertrankmeister", "Meister der Zaubertränke")
+        # Duden: these verbs are written as one word
+        s = re.sub(r"\bweh (tut|tat|taten|tun|getan)\b", r"weh\1", s)
+        s = re.sub(r"\bweh zu tun\b", "wehzutun", s)
+        s = re.sub(
+            r"\bhierher (kam|kamen|kommen|komme|kommst|kommt|gekommen)\b",
+            r"hierher\1",
+            s,
+        )
+        s = re.sub(
+            r"\bwieder gut (zu machen|machen|gemacht|macht|machte)\b",
+            lambda m: "wiedergut" + m.group(1).replace(" ", ""),
+            s,
+        )
         # s = s.replace("das einzige", "das Einzige")
         # cspell:enable
     # Apostroph

@@ -25,6 +25,8 @@ Note: the last section (##) of this document is used in [ai_review.py](ai_review
   - do NOT add content, explanations or translations where none exist
   - keep all comments (lines and in-line, starting with '%') exactly as they are, do not add new ones
   - keep LaTeX commands unchanged, including custom ones like \spell{}, \translatorsnote{}, \latersection{}, \lettrine{}; keep braces {} matched
+  - \spell{} never gets quotation marks, even when the English has “\emph{Avada Kedavra!}”: „schrie: \spell{Avada Kedavra}“ stays as it is
+  - English often drops „I“: before turning a German sentence into an imperative, check who acts („Go and practise acts of goodwill, perhaps, until my mind goes there“ = the speaker himself: „Vielleicht gehe ich hin und übe …“, not „Geh und übe …“)
   - keep non-breaking spaces (~ in e.g. Mr~Malfoy)
 - Nominalized adjectives (Duden): capitalize when standalone („etwas Besonderes“, „fürs Erste“, „der Gutaussehende“ as nickname), lowercase when a noun follows or is implied („der klügste der Schüler“, „der gutaussehendste der Jungen“)
 - Forms of address (Anrede), German book rules:
@@ -40,6 +42,7 @@ Note: the last section (##) of this document is used in [ai_review.py](ai_review
   - lowercase „sie/ihnen/ihr“ used to address the listener is always an error: fix to du or Sie per those rules („Erklären sie das“ from Dumbledore to Harry → „Erklär das“)
   - du/Sie that contradicts these rules or the same speaker’s usage elsewhere in the chapter is a clear error: fix it, also in panic or emotional speech (McGonagall to Harry „Wo bist du?“ → „Wo sind Sie?“); a speaker keeps one address within a speech („Sie haben … du Dummkopf“ → „Sie Dummkopf“), narration does not switch between man and du; before changing address, check all speeches of the same pair in the scene and change all or none (084: Amelia to Quirrell)
   - children addressing each other by rank or title (General, Captain, Colonel) may use Sie on purpose: keep it
+  - Voldemort duzt a single Death Eater (Mr~Counsel: „Ich finde dich … deine Brüder“) and uses ihr/euch for the group; Death Eaters address Voldemort alone with capital Ihr/Euch/Euer, but „you“ meaning Voldemort plus others is lowercase („wer von euch stärker ist“ = Voldemort or Harry)
   - Harry calls his parents „Mum“ and „Dad“, not „Mutter“ and „Vater“
 - info:
   - direct speech uses „...“ ; for highlighting a title ‚...‘ is used.

@@ -82,8 +82,16 @@ Great Hall,Große Halle
 common room,Gemeinschaftsraum
 Hospital Wing,Krankenflügel
 Charms,Zauberkunst
+Charms Professor,Zauberkunstprofessor
+Charms Master,Meister der Zauberkunst
+Duelling Champion,Duellchampion
 Herbology,Kräuterkunde
 Transfiguration,Verwandlung
+Transfiguration Professor,Verwandlungsprofessorin
+Transfiguration Master/Mistress,Meister(in) der Verwandlung
+Head of House,Hauslehrer(in)
+Head of House Gryffindor,Hauslehrerin von Gryffindor
+Deputy Headmistress,Stellvertretende Schulleiterin
 transfigured,verwandelt
 Thief’s Downfall,Untergang des Diebes
 Time-Turner,Zeitumkehrer
@@ -121,6 +129,14 @@ DE-bad,DE-good
 Junge-der-lebte,Junge-der-überlebte
 Jungen-der-lebte,Jungen-der-überlebte
 Mama/Mutter,Mum
+Muggel-Welt,Muggelwelt
+Zaubertrankmeister,Meister der Zaubertränke
+Professorin für Verwandlung,Verwandlungsprofessorin
+Verwandlungslehrerin,Verwandlungsprofessorin
+Hausoberhaupt,Hauslehrer(in)
+Zauberkunstlehrer,Zauberkunstprofessor
+Duelliermeister,Duellchampion
+Leiter(in) des Hauses,Hauslehrer(in)
 körperlicher Patronus,gestaltlicher Patronus
 Papa,Dad
 rot-getrimmten Umhängen,rot gesäumten Umhängen
@@ -162,6 +178,9 @@ Fiendfyre,Dämonenfeuer
 Killing Curse,Todesfluch
 Memory Charm,Gedächtniszauber
 Obliviation/Obliviating,Vergessenszauber
+Obliviate (verb),oblivieren
+merman,Wassermann
+merfolk,Wassermenschen
 Patronus Charm,Patronus-Zauber
 Board of Governors,Schulrat
 Cleansweep,Sauberwisch
