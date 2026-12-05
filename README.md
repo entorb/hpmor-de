@@ -1,6 +1,6 @@
 # Deutsche Übersetzung / German Translation of “Harry Potter and the Methods of Rationality” (HPMOR)
 
-Dies ist ein OpenSource Projekt, gestartet von [Torben Menke](https://entorb.net/hpmor/contact.php?origin=HPMOR), zum Zusammenfügen und Überarbeiten der deutschen Fan-Übersetzungen der großartigen Fanfiction "[Harry Potter and the Methods of Rationality](https://www.hpmor.com/)" von Eliezer Yudkowsky, basierend auf der Harry Potter Reihe von J. K. Rowling.
+Dies ist ein Open-Source-Projekt, gestartet von [Torben Menke](https://entorb.net/contact.php?origin=HPMOR), zum Zusammenfügen und Überarbeiten der deutschen Fan-Übersetzungen der großartigen Fanfiction "[Harry Potter and the Methods of Rationality](https://www.hpmor.com/)" von Eliezer Yudkowsky, basierend auf der Harry Potter Reihe von J. K. Rowling.
 
 *J. K. Rowling owns Harry Potter, and no one owns the methods of rationality.*
 
@@ -9,7 +9,7 @@ Großer Dank gebührt den initialen Übersetzern: [Jost (Kapitel 1-21)](https://
 [DieFuechsin (Kapitel 39-78)](https://www.fanfiktion.de/s/5c793dfe000a402030774dc7/) und
 [Schneefl0cke (Kapitel 79-122)](https://www.fanfiktion.de/s/60044849000ccc541aef297e/)
 
-Hier gibt es [das Resultat als druckbares Hochglanz-PDFs und eBook](https://github.com/entorb/hpmor-de/releases/tag/WorkInProgress)
+Hier gibt es [das Resultat als druckbare Hochglanz-PDFs und eBook](https://github.com/entorb/hpmor-de/releases/tag/WorkInProgress)
 
 ## Mitmachen
 
@@ -18,12 +18,12 @@ Hier gibt es [das Resultat als druckbares Hochglanz-PDFs und eBook](https://gith
 
 ## Fortschritte dieses Projekts
 
-* [x] [englisches Repo](https://github.com/rrthomas/hpmor) als Vorlange verwendet
+* [x] [englisches Repo](https://github.com/hpmor-book/hpmor) als Vorlage verwendet
 * [x] Layout des [französischen Repos](https://github.com/yeKcim/hpmor) adaptiert
 * [x] Alle [Kapitel](chapters/) aus 4 verschiedenen Übersetzungen zusammengetragen
 * [x] Im Quellcode den englischen Originaltext vor jedem Absatz auskommentiert aufgehoben, um spätere Verbesserungen zu erleichtern
 * [x] Auto Build via [GitHub Actions](.github/workflows)
-* [x] [Skript zum Qualitätssicherung häufiger bekannter Fehler](scripts/check_chapters.py) der Build-Pipeline vorgeschaltet
+* [x] [Skript zur Qualitätssicherung häufiger bekannter Fehler](scripts/check_chapters.py) der Build-Pipeline vorgeschaltet
 * [x] [eBook-Erstellskripte](scripts/ebook/) komplett neu geschrieben (inspiriert vom [FR Repo](https://github.com/yeKcim/hpmor))
 * [x] Rechtschreibung mit CSpell geprüft und ein [Wörterbuch](cspell-words.txt) angelegt
 * [x] Rechtschreibung und Grammatik mit MS Word geprüft
@@ -35,11 +35,11 @@ Hier gibt es [das Resultat als druckbares Hochglanz-PDFs und eBook](https://gith
 ### Navigation
 
 * [Aktuelle Version (PDFs und eBooks)](https://github.com/entorb/hpmor-de/releases/tag/WorkInProgress) (automatisch aktualisiert bei Änderungen)
-* [Mitmach-Anleitung](https://github.com/entorb/hpmor-de/wiki/Mitmachen)
+* [Mitmach-Anleitung](Mitmachen.md)
 * [Liste der Issues und Ideen](https://github.com/entorb/hpmor-de/issues)
 * [Quelltext der Kapitel](https://github.com/entorb/hpmor-de/tree/main/chapters)
-* Quellen der [Übersetzungen](https://github.com/entorb/hpmor-de/wiki/Mitmachen#%C3%9Cbersetzungen)
-* Weitere Links und Quellen, siehe [Links](https://github.com/entorb/hpmor-de/wiki/Mitmachen#links) in der [Mitmach-Anleitung](https://github.com/entorb/hpmor-de/wiki/Mitmachen)
+* Quellen der [Übersetzungen](Mitmachen.md#übersetzungen)
+* Weitere Links und Quellen, siehe [Links](Mitmachen.md#links) in der [Mitmach-Anleitung](Mitmachen.md)
 
 ### Weitere Links
 
@@ -50,9 +50,9 @@ Hier gibt es [das Resultat als druckbares Hochglanz-PDFs und eBook](https://gith
 
 ### Audio Versionen
 
-* [EN Audiobook/Podcast by Eneasz Brodski](https://hpmorpodcast.com/) - [at Apple](https://podcasts.apple.com/de/podcast/podcast-the-methods-of-rationality-podcast/id431784580?i=1000473946812) - [at Google](https://podcasts.google.com/feed/aHR0cHM6Ly9mZWVkcy5mZWVkYnVybmVyLmNvbS9IYXJyeVBvdHRlckFuZFRoZU1ldGhvZHNPZlJhdGlvbmFsaXR5VGhlUG9kY2FzdA/episode/aHR0cHM6Ly9ocG1vcnBvZGNhc3QuY29tLz9wPTYw?sa=X&ved=0CAUQkfYCahcKEwjA44jfuO34AhUAAAAAHQAAAAAQAQ) - [at Spotify](https://open.spotify.com/episode/3up7VkwoJUTNMwaM6j6qvs?si=Gx3LsHH9SY-v5TOYJHrUxw&dl_branch=1) (complete)
-* [EN Audiobook by Jack Voraces](https://voraces.podbean.com/) - [at Apple](https://podcasts.apple.com/gb/podcast/harry-potter-and-the-methods-of-rationality-audiobook/id1465181848) - [at Google](https://podcasts.google.com/feed/aHR0cHM6Ly9mZWVkLnBvZGJlYW4uY29tL3ZvcmFjZXMvZmVlZC54bWw) - [at Spotify](https://open.spotify.com/show/4MCs8UYpoBlNp4aRfzB3a5) - [at Audible](https://www.amazon.com/Harry-Potter-Methods-Rationality/dp/B08JJSF4B3) (complete)
-* [DE Audiobook/Podcast by Tilmann Glücks](https://hpmoraudio.de) - [at Apple](https://podcasts.apple.com/us/podcast/harry-potter-und-die-methoden-des-rationalismus-der-podcast/id1630675041) - [at Google](https://podcasts.google.com/feed/aHR0cHM6Ly9ocG1vcmF1ZGlvLmRlLz9mZWVkPXBvZGNhc3Q) - [at Spotify](https://open.spotify.com/show/4XmiF2dq0DMVxLyVwQJOam) (complete)
+* [EN Audiobook/Podcast by Eneasz Brodski](https://hpmorpodcast.com/) - [at Apple](https://podcasts.apple.com/de/podcast/podcast-the-methods-of-rationality-podcast/id431784580?i=1000473946812) - [at Spotify](https://open.spotify.com/episode/3up7VkwoJUTNMwaM6j6qvs?si=Gx3LsHH9SY-v5TOYJHrUxw&dl_branch=1) (complete)
+* [EN Audiobook by Jack Voraces](https://voraces.podbean.com/) - [at Apple](https://podcasts.apple.com/gb/podcast/harry-potter-and-the-methods-of-rationality-audiobook/id1465181848) - [at Spotify](https://open.spotify.com/show/4MCs8UYpoBlNp4aRfzB3a5) - [at Audible](https://www.amazon.com/Harry-Potter-Methods-Rationality/dp/B08JJSF4B3) (complete)
+* [DE Audiobook/Podcast by Tilmann Glücks](https://hpmoraudio.de) - [at Apple](https://podcasts.apple.com/us/podcast/harry-potter-und-die-methoden-des-rationalismus-der-podcast/id1630675041) - [at Spotify](https://open.spotify.com/show/4XmiF2dq0DMVxLyVwQJOam) (complete)
 
 ### DE Übersetzungen
 
@@ -62,7 +62,7 @@ Hier gibt es [das Resultat als druckbares Hochglanz-PDFs und eBook](https://gith
 * [DieFuechsin](https://www.fanfiktion.de/s/5c793dfe000a402030774dc7/) Kapitel 34-78
 * [Schneefl0cke](https://www.fanfiktion.de/s/60044849000ccc541aef297e/) komplett
 
-### Andere HPMOR Latex/PDF Repositories
+### Andere HPMOR LaTeX/PDF Repositories
 
 * [EN LaTeX/PDF Repo](https://github.com/hpmor-book/hpmor) origin dieses Forks
 * [EN LaTeX/PDF Repo von xenohedron](https://github.com/xenohedron/hpmor-xetex) Fork mit Kapitel 1-4 in der "Daystar" Version
@@ -74,44 +74,40 @@ Hier gibt es [das Resultat als druckbares Hochglanz-PDFs und eBook](https://gith
 Only proceed **after** reading/listening to the story, as these contain spoilers
 
 * [Beautiful 10min video summary/fan tribute](https://youtube.com/watch?v=aT_q646lJVo)
-* Epiloque: [A Crack Slash Epilogue by Alexander Wales](https://www.fanfiction.net/s/11293489/1/A-Crack-Slash-Epilogue)
+* Epilogue: [A Crack Slash Epilogue by Alexander Wales](https://www.fanfiction.net/s/11293489/1/A-Crack-Slash-Epilogue)
 * Alternative end: [Following the Phoenix by hezzel, spinning off at chapter 81](https://m.fanfiction.net/s/10636246/1/Following-the-Phoenix)
 * Sequel: [Significant Digits by Alexander Davis](https://www.anarchyishyperbole.com/p/significant-digits.html)
 
 ## Compile via Docker
 
-1. preparation
-1.1 build/update image from [Dockerfile](Dockerfile)
+1. Build/update the image from the [Dockerfile](Dockerfile):
 
-```sh
-docker build -t hpmor .
-```
+   ```sh
+   docker build -t hpmor .
+   ```
 
-1.2 create container that mounts current working dir to /app
+2. Create a container that mounts the current working dir to /app
+   (on Windows replace `"$(pwd)"` by `"%cd%"`):
 
-```sh
-docker run --name hpmor-de -it --mount type=bind,src="$(pwd)",dst=/app hpmor bash
-exit
-```
+   ```sh
+   docker run --name hpmor-de -it --mount type=bind,src="$(pwd)",dst=/app hpmor bash
+   exit
+   ```
 
-note: in Windows you need to replace "$(pwd)" by "%cd%" for the following commands
+3. Use the container:
 
-2. use container
+   ```sh
+   docker start -ai hpmor-de
+   latexmk hpmor ; ./scripts/make_ebooks.sh
+   exit
+   ```
 
-```sh
-docker start -ai hpmor-de
-latexmk hpmor ; ./scripts/make_ebooks.sh
-exit
-```
+4. Optionally clean up:
 
-3. optionally: cleanup/delete hpmor from docker
-
-```sh
-# delete container
-docker rm hpmor-de
-# delete image
-docker rmi hpmor
-```
+   ```sh
+   docker rm hpmor-de   # delete container
+   docker rmi hpmor     # delete image
+   ```
 
 ## Build targets
 
@@ -123,7 +119,7 @@ docker rmi hpmor
 * `make volumes` or `sh scripts/make_pdf-6-vol.sh`: build only the six
   individual volumes.
 * `make jackets`: build the six dust jackets as well. Each one reads its
-  volume's PDF to get the page count, so this builds the volumes first.
+  volume's PDF to get the page count, so this builds all seven PDFs first.
 * `latexmk hpmor-3`: build a single volume.
 * `latexmk -C`: remove everything that was built.
 
@@ -139,7 +135,8 @@ after another. Do not use `make -j` here.
 
 In this repository the six volumes are normally built by GitHub Actions
 rather than locally: run the *Make PDF* workflow and pick what to build
-(`all`, `volumes`, a single document, or the layout test). A fork can build
+(`all`, `hpmor`, `6_volumes`, a single volume `hpmor-N`, or the layout
+test `layout/test`). A fork can build
 everything locally with `make pdf-all` instead.
 
 Releases are made by GitHub Actions only. There is one rolling release,
