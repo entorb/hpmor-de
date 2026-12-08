@@ -48,12 +48,25 @@
 \end{bookcoverelement}
 
 % Back cover
+% Optional per volume: \hpbackcoverexcerpt (short scene), defined in
+% layout/hpmor-dust-jacket-N.tex before \input{layout/hp-dust-jacket}.
 \begin{bookcoverelement}{normal}{back}
   \centering
   \vspace{20mm}
-  \parbox{110mm}{\color{white}\Large\raggedright
-% Petunia married a biochemist, and Harry grew up reading science and science fiction. Then came the Hogwarts letter, and a world of intriguing new possibilities to exploit. And new friends, like Hermione Granger, and Professor McGonagall, and Professor Quirrell…
-Petunia heiratete einen Biochemiker, und Harry wuchs mit wissenschaftlichen Büchern und Science-Fiction auf. Dann kam der Hogwarts-Brief und eine Welt voller faszinierender neuer Möglichkeiten, die es zu nutzen galt. Und neue Freunde, wie Hermine Granger, Professor McGonagall und Professor Quirrell…
+  \parbox{124mm}{\color{white}\raggedright\parskip=.4\baselineskip
+\ifdefined\hpbackcoverexcerpt
+  {\large\hpbackcoverexcerpt\par}
+  \medskip\centerline{\color{gold}\hpfont\LARGE *\quad*\quad*}\bigskip
+\fi
+Harry James Potter-Evans-Verres, elf Jahre alt, wächst bei einem Oxford-Professor zwischen Bergen von Wissenschaftsbüchern auf. Dann kommt der Brief aus Hogwarts, und Harry beschließt, die Magie zu erforschen: mit Hypothesen, Experimenten und dem festen Vorsatz, die Welt zu verbessern.
+
+\bigskip\itshape
+% Aaron Swartz, 2011: "This is a book whose title still makes me laugh and yet it may just turn out to be one of the greatest books ever written."
+„Ein Buch, über dessen Titel ich immer noch lachen muss – und doch könnte es sich als eines der größten Bücher herausstellen, die je geschrieben wurden.“\par
+\upshape\hfill — Aaron Swartz
+
+\bigskip\small
+Eliezer Yudkowsky gründete im Jahr 2000 das heutige Machine Intelligence Research Institute und gilt als Mitbegründer der KI-Alignment-Forschung: der Frage, wie sich übermenschliche künstliche Intelligenz an menschlichen Werten ausrichten lässt. Mit seinen Essays auf LessWrong, gesammelt in \emph{Rationality: From AI to Zombies}, prägte er eine Bewegung für klares Denken; den vorliegenden Harry-Potter-Roman schrieb er, um diese Denkweisen erzählend zu vermitteln. Sein mit Nate Soares verfasstes Buch \emph{If Anyone Builds It, Everyone Dies} (2025) wurde ein New-York-Times-Bestseller.
 }
 \end{bookcoverelement}
 
