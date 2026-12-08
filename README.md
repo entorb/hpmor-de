@@ -74,7 +74,7 @@ Hier gibt es [das Resultat als druckbare Hochglanz-PDFs und eBook](https://githu
 Only proceed **after** reading/listening to the story, as these contain spoilers
 
 * [Beautiful 10min video summary/fan tribute](https://youtube.com/watch?v=aT_q646lJVo)
-* Epilogue: [A Crack Slash Epilogue by Alexander Wales](https://www.fanfiction.net/s/11293489/1/A-Crack-Slash-Epilogue)
+* [A Crack Slash Epilogue by Alexander Wales](https://www.fanfiction.net/s/11293489/1/A-Crack-Slash-Epilogue)
 * Alternative end: [Following the Phoenix by hezzel, spinning off at chapter 81](https://m.fanfiction.net/s/10636246/1/Following-the-Phoenix)
 * Sequel: [Significant Digits by Alexander Davis](https://www.anarchyishyperbole.com/p/significant-digits.html)
 
