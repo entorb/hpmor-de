@@ -23,6 +23,8 @@ Chaos Legion,Chaos-Legion
 Chaos Legionnaires,Chaos-Legionäre
 Dragon General,Drachen-General
 Sunshine General,Sonnenschein-General
+General Sunshine,General Sonnenschein
+Sunshine Regiment,Sonnenschein-Regiment
 Silvery Slytherins,Silbernen Slytherins
 Chief Warlock,Großmeister
 Supreme Mugwump,Ganz Hohes Tier
@@ -80,6 +82,8 @@ prefect,Vertrauensschüler
 Head Boy,Schulsprecher
 Great Hall,Große Halle
 common room,Gemeinschaftsraum
+dungeons,Kerker
+vault (Gringotts),Verlies
 Hospital Wing,Krankenflügel
 Charms,Zauberkunst
 Charms Professor,Zauberkunstprofessor
@@ -92,7 +96,7 @@ Transfiguration Master/Mistress,Meister(in) der Verwandlung
 Head of House,Hauslehrer(in)
 Head of House Gryffindor,Hauslehrerin von Gryffindor
 Deputy Headmistress,Stellvertretende Schulleiterin
-transfigured,verwandelt
+transfigure / transfigured,verwandeln / verwandelt
 Thief’s Downfall,Untergang des Diebes
 Time-Turner,Zeitumkehrer
 Remembrall,Erinnermich
@@ -163,6 +167,9 @@ macht keinen Sinn,ergibt keinen Sinn
 Verschwörung von Bayes,Bayes’sche Verschwörung
 Hut-und-Mantel,Hut-und-Umhang
 Lavendel,Lavender
+Sunshine,Sonnenschein
+transfigurieren,verwandeln
+Verliese (Slytherin),Kerker
 ,
 Spells,Zauber
 ======,======

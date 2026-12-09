@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 from check_chapters import (
+    check_manual_terms,
     check_quote_balance,
     fix_comma_speech,
     fix_common_typos,
@@ -61,10 +62,44 @@ def test_fix_common_typos(lang: str) -> None:
                 ("Stupefy", "Stupor"),
                 ("ut mir Leid", "ut mir leid"),
                 ("stellvertretende Schulleiterin", "Stellvertretende Schulleiterin"),
+                ("General Sunshine", "General Sonnenschein"),
+                ("Sunshine-Regiment", "Sonnenschein-Regiment"),
             ]
             # cspell:enable
         )
     check_it(fix_common_typos, pairs)
+
+
+def test_check_manual_terms_hauslehrer() -> None:
+    settings["lang"] = "DE"
+    assert check_manual_terms(["% Hausoberhaupt", "die Leiterin des Hauses"]) == [
+        "2: replace „Leiterin des Hauses“ by Hauslehrer(in) (von X), check gender/case"
+    ]
+
+
+def test_check_manual_terms_transfigurieren() -> None:
+    settings["lang"] = "DE"
+    lines = ["% Transfigure it", "Er konnte es transfigurieren.", "Transfiguriert!"]
+    assert check_manual_terms(lines) == [
+        "2: replace „transfigurieren“ by verwandeln, rephrase if needed",
+        "3: replace „Transfiguriert“ by verwandeln, rephrase if needed",
+    ]
+
+
+def test_check_manual_terms_kerker() -> None:
+    settings["lang"] = "DE"
+    lines = [
+        "zu den Verliesen von Slytherin",
+        "unter die Slytherin-Verliese.",
+        "von den Verliesen Slytherins",
+        "Gold aus seinem Verlies bei Gringotts",
+    ]
+    hint = "Kerker (dungeons), Verlies only for Gringotts"
+    assert check_manual_terms(lines) == [
+        f"1: replace „Verliesen von Slytherin“ by {hint}",
+        f"2: replace „Slytherin-Verliese“ by {hint}",
+        f"3: replace „Verliesen Slytherins“ by {hint}",
+    ]
 
 
 @pytest.mark.parametrize("lang", ["EN", "DE"])

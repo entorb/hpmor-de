@@ -142,21 +142,34 @@ def process_file(file_in: Path) -> bool:
     return issues_found or bool(unbalanced)
 
 
-# terms with no safe autofix (gender/case of the replacement differ): fail and fix by hand
-MANUAL_TERMS = re.compile(
-    r"Hausoberhaupt\w*"
-    r"|Leiter(?:in|s)? (?:des Hauses|von (?:Haus )?(?:Gryffindor|Hufflepuff|Ravenclaw|Slytherin))"
-    r"|Leiterin des \w+-Hauses"
-)
+# terms with no safe autofix (gender/case/wording differ): fail and fix by hand
+MANUAL_TERMS: list[tuple[re.Pattern[str], str]] = [
+    (
+        re.compile(
+            r"Hausoberhaupt\w*"
+            r"|Leiter(?:in|s)? (?:des Hauses|von (?:Haus )?(?:Gryffindor|Hufflepuff|Ravenclaw|Slytherin))"
+            r"|Leiterin des \w+-Hauses"
+        ),
+        "Hauslehrer(in) (von X), check gender/case",
+    ),
+    # Rowling/Klaus Fritz: Transfigure → verwandeln
+    (re.compile(r"[Tt]ransfigur\w*"), "verwandeln, rephrase if needed"),
+    # dungeons → Kerker, Verlies only for the Gringotts vaults
+    (
+        re.compile(r"Slytherin-Verlies\w*|Verlies\w* (?:von Slytherin|Slytherins)"),
+        "Kerker (dungeons), Verlies only for Gringotts",
+    ),
+]
 
 
 def check_manual_terms(lines: list[str]) -> list[str]:
     """Return lines with terms to replace by hand, e.g. Hausoberhaupt → Hauslehrer(in)."""
     return [
-        f"{i}: replace „{m.group(0)}“ by Hauslehrer(in) (von X), check gender/case"
+        f"{i}: replace „{m.group(0)}“ by {hint}"
         for i, line in enumerate(lines, 1)
         if not re.match(r"^\s*%", line)
-        for m in MANUAL_TERMS.finditer(line)
+        for pattern, hint in MANUAL_TERMS
+        for m in pattern.finditer(line)
     ]
 
 
@@ -412,6 +425,7 @@ def fix_common_typos(s: str) -> str:
         s = s.replace("Junge, der lebte", "Junge-der-überlebte")
         s = s.replace("Muggelforscher", "Muggelwissenschaftler")
         s = s.replace("Stupefy", "Stupor")
+        s = s.replace("Sunshine", "Sonnenschein")  # Hermines Armee
         s = s.replace("Wizengamot", "Zaubergamot")
         s = s.replace("S.P.H.E.W.", r"\SPHEW")
         s = s.replace("ut mir Leid", "ut mir leid")
