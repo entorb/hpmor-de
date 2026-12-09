@@ -1,15 +1,11 @@
----
 version: 2
 updates:
-  # GitHub Actions
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: monthly
+      interval: quarterly
     cooldown:
-      default-days: 14
-    commit-message:
-      prefix: ⬆
+      default-days: 7
     labels:
       - dependencies
     groups:
