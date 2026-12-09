@@ -107,8 +107,6 @@ jobs:
           ls -l
 
       # # disabled at 29.09.2025, as pipeline failed
-      # - name: Speed up apt-get steps
-      #   uses: abbbi/github-actions-tune@81fb919e588c20b7ab52b2cac097d2efd765c714  # v1
       # - name: Install apt packages using cache
       #   uses: awalsh128/cache-apt-pkgs-action@latest
       #   with:
